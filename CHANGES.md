@@ -72,14 +72,16 @@ directional; `isAutoLeft` removed from the direct-equip path in
 ## 5. Nemesis patch generation
 
 - `behavior/generate_patch.py`: `use_trans = True` unconditionally
-  (ManualSelector + `STATE_PAIRS`); `eventNames`/`eventInfos`
-  `numelements` recomputed from actual entry counts (off-by-2 broke
-  Nemesis/hkxcmd → A-pose); `eventInfos` MOD_CODE region normalised to
-  one block with exactly two flags `hkobject`s.
+  (ManualSelector + `STATE_PAIRS`); vanilla `eventNames`/`eventInfos`
+  `numelements` left untouched — Nemesis/Pandora counts MOD_CODE entries
+  itself, so bumping the header double-counts the two directional
+  events; `eventInfos` MOD_CODE region normalised to one block with
+  exactly two flags `hkobject`s.
 - `behavior/patch_attack_transitions.py` (new): post-processor applying
   transitions to already-generated `.txt` files (vanilla XMLs not on
   disk). Idempotent; also rewrites `$2`/`$3` eventIds, metadata,
-  `eventInfos` block, `numelements`. 60 more files; 0 transition-less
+  `eventInfos` block, and resets `eventNames`/`eventInfos` `numelements`
+  to the vanilla (non-MOD_CODE) count. 60 more files; 0 transition-less
   remain.
 - Regenerated `behavior/Nemesis_Engine/mod/gripswitch/**` (222 files).
 

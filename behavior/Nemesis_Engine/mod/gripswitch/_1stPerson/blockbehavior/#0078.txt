@@ -339,7 +339,7 @@
 					<hkparam name="type">VARIABLE_TYPE_POINTER</hkparam>
 				</hkobject>
 			</hkparam>
-			<hkparam name="eventInfos" numelements="41">
+			<hkparam name="eventInfos" numelements="39">
 				<hkobject>
 					<hkparam name="flags">0</hkparam>
 				</hkobject>

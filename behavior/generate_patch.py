@@ -315,17 +315,9 @@ def patch_graph(vanilla_xml: Path, out_dir: Path, graph_key: str) -> tuple[int, 
             "eventInfos",
             "\t\t\t\t<hkobject>\n\t\t\t\t\t<hkparam name=\"flags\">0</hkparam>\n\t\t\t\t</hkobject>",
         )
-    # numelements must match the added entries or hkxcmd over-reads into
-    # the next param and the whole graph fails to load (A-pose).
-    def _bump(body: str, param: str, delta: int) -> str:
-        return re.sub(
-            rf'(<hkparam name="{param}" numelements=")(\d+)(")',
-            lambda m: f"{m.group(1)}{int(m.group(2)) + delta}{m.group(3)}",
-            body,
-            count=1,
-        )
-    str_body = _bump(str_body, "eventNames", 2)
-    dat_body = _bump(dat_body, "eventInfos", 2)
+    # Do NOT bump numelements on eventNames/eventInfos: Nemesis/Pandora
+    # expects the vanilla header untouched and counts MOD_CODE entries
+    # itself when applying the patch. Bumping here double-counts them.
 
     vanilla_written = 0
     added_written = 0

@@ -1,5 +1,5 @@
 		<hkobject name="#0057" class="hkbBehaviorGraphStringData" signature="0xc713064e">
-			<hkparam name="eventNames" numelements="28">
+			<hkparam name="eventNames" numelements="26">
 				<hkcstring>FootLeft</hkcstring>
 				<hkcstring>FootRight</hkcstring>
 				<hkcstring>SneakStop</hkcstring>

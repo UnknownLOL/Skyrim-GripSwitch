@@ -167,7 +167,7 @@
 <!-- CLOSE -->
 			</hkparam>
 			<hkparam name="characterPropertyInfos" numelements="0"></hkparam>
-			<hkparam name="eventInfos" numelements="18">
+			<hkparam name="eventInfos" numelements="16">
 				<hkobject>
 					<hkparam name="flags">0</hkparam>
 				</hkobject>

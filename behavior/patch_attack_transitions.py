@@ -89,9 +89,10 @@ def patch_metadata() -> None:
             path.write_text(text[: m.end()] + new_body + text[i:], encoding="utf-8", newline="\n")
             print(f"  eventInfos normalized {path.relative_to(ROOT)}")
 
-    # numelements must match the actual entry count or hkxcmd over-reads
-    # into the next param and the whole graph fails to load (A-pose).
-    # eventNames/eventInfos each gained two entries over vanilla.
+    # numelements must stay the VANILLA (non-MOD_CODE) count: Nemesis/
+    # Pandora counts MOD_CODE entries itself. Setting it to the total
+    # double-counts the two GripSwitch events (header 1219 vs vanilla
+    # 1217) and breaks the patch.
     for path in sorted(ROOT.rglob("*.txt")):
         text = path.read_text(encoding="utf-8")
         new = text
@@ -108,7 +109,9 @@ def patch_metadata() -> None:
                     depth += 1; i = o + 8
                 else:
                     depth -= 1; i = c + 10
-            actual = new[m.end():i].count(needle)
+            body = new[m.end():i]
+            vanilla_body = re.sub(r'<!-- MOD_CODE.*?<!-- CLOSE -->', '', body, flags=re.S)
+            actual = vanilla_body.count(needle)
             if int(m.group(1)) != actual:
                 new = new[: m.start(1)] + str(actual) + new[m.end(1):]
                 print(f"  numelements {path.relative_to(ROOT)} {param}: {m.group(1)} -> {actual}")

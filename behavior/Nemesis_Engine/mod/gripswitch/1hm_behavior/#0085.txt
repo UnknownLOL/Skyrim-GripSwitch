@@ -1,5 +1,5 @@
 		<hkobject name="#0085" class="hkbBehaviorGraphStringData" signature="0xc713064e">
-			<hkparam name="eventNames" numelements="463">
+			<hkparam name="eventNames" numelements="461">
 				<hkcstring>recoilStop</hkcstring>
 				<hkcstring>shoutStop</hkcstring>
 				<hkcstring>staggerStop</hkcstring>
